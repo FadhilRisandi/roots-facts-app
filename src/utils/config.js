@@ -1,10 +1,5 @@
 export const APP_CONFIG = {
   detectionConfidenceThreshold: 70,
-<<<<<<< HEAD
-  analyzingDelay: 2000,
-  factsGenerationDelay: 2000,
-  detectionRetryInterval: 100
-=======
   confirmedConfidenceThreshold: 85,
   scanConfirmationFrames: 5,
   minimumPredictionMargin: 12,
@@ -20,19 +15,10 @@ export const APP_CONFIG = {
     do_sample: true,
     max_new_tokens: 80,
   },
->>>>>>> 487b9024 (Update All)
 };
 
 export const TONE_CONFIG = {
   availableTones: [
-<<<<<<< HEAD
-    { value: 'normal', label: 'Normal' },
-    { value: 'funny', label: 'Lucu' },
-    { value: 'professional', label: 'Profesional' },
-    { value: 'casual', label: 'Santai' }
-  ],
-  defaultTone: 'normal'
-=======
     {
       value: 'funny',
       label: 'Funny',
@@ -55,15 +41,12 @@ export const TONE_CONFIG = {
     },
   ],
   defaultTone: 'funny',
->>>>>>> 487b9024 (Update All)
 };
 
 export const isValidDetection = (result) => {
   const { detectionConfidenceThreshold } = APP_CONFIG;
   return result && result.isValid && result.confidence >= detectionConfidenceThreshold;
 };
-<<<<<<< HEAD
-=======
 
 export const isConfirmedDetection = (result) => {
   if (!isValidDetection(result)) {
@@ -80,4 +63,3 @@ export const isConfirmedDetection = (result) => {
     && margin >= APP_CONFIG.minimumPredictionMargin
   );
 };
->>>>>>> 487b9024 (Update All)

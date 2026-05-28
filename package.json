@@ -23,11 +23,7 @@
     "eslint": "^9.19.0",
     "eslint-config-dicodingacademy": "^0.9.5",
     "eslint-plugin-react": "^7.37.4",
-<<<<<<< HEAD
-    "vite": "^6.0.7",
-=======
     "vite": "^6.4.2",
->>>>>>> 487b9024 (Update All)
     "vite-plugin-pwa": "^1.0.0"
   }
 }

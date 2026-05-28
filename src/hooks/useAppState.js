@@ -3,14 +3,10 @@ import { useReducer, useMemo } from 'react';
 const initialState = {
   appState: 'idle',
   isRunning: false,
-<<<<<<< HEAD
-  modelStatus: 'Memuat Model AI...',
-=======
   modelStatus: 'Loading Model... 0%',
   modelProgress: 0,
   backend: 'checking',
   aiStatus: 'AI fact model ready on demand',
->>>>>>> 487b9024 (Update All)
   detectionResult: null,
   funFactData: null,
   error: null,
@@ -23,12 +19,9 @@ const initialState = {
 
 const ActionTypes = {
   SET_MODEL_STATUS: 'SET_MODEL_STATUS',
-<<<<<<< HEAD
-=======
   SET_MODEL_PROGRESS: 'SET_MODEL_PROGRESS',
   SET_BACKEND: 'SET_BACKEND',
   SET_AI_STATUS: 'SET_AI_STATUS',
->>>>>>> 487b9024 (Update All)
   SET_SERVICES: 'SET_SERVICES',
   SET_RUNNING: 'SET_RUNNING',
   SET_APP_STATE: 'SET_APP_STATE',
@@ -43,8 +36,6 @@ function appReducer(state, action) {
   case ActionTypes.SET_MODEL_STATUS:
     return { ...state, modelStatus: action.payload };
 
-<<<<<<< HEAD
-=======
   case ActionTypes.SET_MODEL_PROGRESS:
     return { ...state, modelProgress: action.payload };
 
@@ -54,7 +45,6 @@ function appReducer(state, action) {
   case ActionTypes.SET_AI_STATUS:
     return { ...state, aiStatus: action.payload };
 
->>>>>>> 487b9024 (Update All)
   case ActionTypes.SET_SERVICES:
     return { ...state, services: action.payload };
 
@@ -95,8 +85,6 @@ export function useAppState() {
       setModelStatus: (status) =>
         dispatch({ type: ActionTypes.SET_MODEL_STATUS, payload: status }),
 
-<<<<<<< HEAD
-=======
       setModelProgress: (progress) =>
         dispatch({ type: ActionTypes.SET_MODEL_PROGRESS, payload: progress }),
 
@@ -106,7 +94,6 @@ export function useAppState() {
       setAiStatus: (status) =>
         dispatch({ type: ActionTypes.SET_AI_STATUS, payload: status }),
 
->>>>>>> 487b9024 (Update All)
       setServices: (services) =>
         dispatch({ type: ActionTypes.SET_SERVICES, payload: services }),
 
