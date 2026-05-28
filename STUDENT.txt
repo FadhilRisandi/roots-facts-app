@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 APP_URL=
+=======
+APP_URL="https://root-facts-react.netlify.app/"
+>>>>>>> 487b9024 (Update All)

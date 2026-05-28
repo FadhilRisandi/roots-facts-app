@@ -77,13 +77,22 @@ define(['./workbox-536de82d'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
+<<<<<<< HEAD
     "url": "/index.html",
     "revision": "0.g9jpo6pfb6k"
+=======
+    "url": "registerSW.js",
+    "revision": "3ca0b8505b4bec776b69afdba2768812"
+  }, {
+    "url": "/index.html",
+    "revision": "0.m8kvlu8rmmg"
+>>>>>>> 487b9024 (Update All)
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("/index.html"), {
     allowlist: [/^\/$/]
   }));
+<<<<<<< HEAD
   workbox.registerRoute(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i, new workbox.CacheFirst({
     "cacheName": "google-fonts-cache",
     plugins: [new workbox.ExpirationPlugin({
@@ -96,9 +105,37 @@ define(['./workbox-536de82d'], (function (workbox) { 'use strict';
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 80,
       maxAgeSeconds: 2592000
+=======
+  workbox.registerRoute(/^https:\/\/cdn\.jsdelivr\.net\/npm\/@tensorflow\/tfjs@4\.22\.0\/dist\/tf\.min\.js$/, new workbox.CacheFirst({
+    "cacheName": "tfjs-cdn-v4-22",
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 1,
+      maxAgeSeconds: 31536000
+    })]
+  }), 'GET');
+  workbox.registerRoute(({
+    url
+  }) => url.origin === "https://huggingface.co", new workbox.CacheFirst({
+    "cacheName": "transformers-model-cache",
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 80,
+      maxAgeSeconds: 31536000
+>>>>>>> 487b9024 (Update All)
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]
     })]
   }), 'GET');
+<<<<<<< HEAD
+=======
+  workbox.registerRoute(({
+    url
+  }) => url.pathname.includes("onnxruntime") || url.pathname.endsWith(".wasm"), new workbox.CacheFirst({
+    "cacheName": "onnx-runtime-cache",
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 24,
+      maxAgeSeconds: 31536000
+    })]
+  }), 'GET');
+>>>>>>> 487b9024 (Update All)
 
 }));

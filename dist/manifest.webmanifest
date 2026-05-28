@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 {"name":"RootFacts","short_name":"RootFacts","description":"Asisten AI untuk mengenali sayuran dan membuat fun fact unik.","start_url":"/","display":"standalone","background_color":"#ffffff","theme_color":"#10b981","lang":"id","scope":"/","orientation":"portrait","icons":[{"src":"/icons/icon-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/icons/icon-512x512.png","sizes":"512x512","type":"image/png"},{"src":"/icons/icon-512x512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+=======
+{"name":"Root Fact App","short_name":"RootFacts","description":"Offline-first local AI app for vegetable recognition and fun facts.","start_url":"/","display":"standalone","background_color":"#edf7f0","theme_color":"#13b981","lang":"en","scope":"/","orientation":"portrait-primary","icons":[{"src":"/icons/icon-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/icons/icon-512x512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+>>>>>>> 487b9024 (Update All)

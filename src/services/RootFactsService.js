@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { pipeline } from '@huggingface/transformers';
 import { TONE_CONFIG } from '../utils/config.js';
 import { isWebGPUSupported } from '../utils/common.js';
@@ -32,6 +33,11 @@ const FALLBACK_FACTS = {
   Spinach: 'Spinach kaya folat dan zat besi, serta daunnya cepat layu karena kandungan airnya tinggi.',
 };
 
+=======
+import { APP_CONFIG, TONE_CONFIG } from '../utils/config.js';
+import { isWebGPUSupported } from '../utils/common.js';
+
+>>>>>>> 487b9024 (Update All)
 export class RootFactsService {
   constructor() {
     this.generator = null;
@@ -40,6 +46,7 @@ export class RootFactsService {
     this.config = null;
     this.currentBackend = null;
     this.currentTone = TONE_CONFIG.defaultTone;
+<<<<<<< HEAD
     this.fallbackReady = false;
   }
 
@@ -84,6 +91,51 @@ export class RootFactsService {
       this.fallbackReady = true;
       return this;
     }
+=======
+  }
+
+  async loadModel(onProgress) {
+    if (this.isModelLoaded && this.generator) {
+      return this.generator;
+    }
+
+    const { env, pipeline } = await import('@huggingface/transformers');
+
+    env.allowLocalModels = false;
+    env.allowRemoteModels = true;
+    env.useBrowserCache = true;
+    env.backends.onnx.wasm.numThreads = 1;
+
+    const preferredDevice = 'wasm';
+    const progressCallback = (progress) => {
+      if (onProgress && progress?.progress) {
+        onProgress(Math.round(progress.progress));
+      }
+    };
+
+    try {
+      this.generator = await pipeline('text-generation', APP_CONFIG.transformerModel, {
+        dtype: 'q4',
+        device: preferredDevice,
+        progress_callback: progressCallback,
+      });
+      this.currentBackend = `${preferredDevice}${isWebGPUSupported() ? ' (single-thread)' : ''}`;
+    } catch (error) {
+      if (preferredDevice !== 'wasm') {
+        this.generator = await pipeline('text-generation', APP_CONFIG.transformerModel, {
+          dtype: 'q4',
+          device: 'wasm',
+          progress_callback: progressCallback,
+        });
+        this.currentBackend = 'wasm';
+      } else {
+        throw error;
+      }
+    }
+
+    this.isModelLoaded = true;
+    return this.generator;
+>>>>>>> 487b9024 (Update All)
   }
 
   setTone(tone) {
@@ -91,6 +143,7 @@ export class RootFactsService {
     this.currentTone = isAvailable ? tone : TONE_CONFIG.defaultTone;
   }
 
+<<<<<<< HEAD
   buildPrompt(vegetableName) {
     const tone = TONE_PROMPTS[this.currentTone] || TONE_PROMPTS.normal;
     return [
@@ -116,11 +169,39 @@ export class RootFactsService {
   async generateFacts(vegetableName) {
     if (!vegetableName || this.isGenerating) {
       return '';
+=======
+  createPrompt(vegetableName) {
+    const selectedTone = TONE_CONFIG.availableTones.find((option) => option.value === this.currentTone);
+    const style = selectedTone?.promptStyle ?? 'funny';
+
+    return `Tell me one short ${style} interesting fun fact about ${vegetableName} in a fun and engaging style. Keep it under 45 words.`;
+  }
+
+  normalizeOutput(output, prompt) {
+    const firstOutput = Array.isArray(output) ? output[0] : output;
+    const rawText = firstOutput?.generated_text ?? firstOutput?.text ?? '';
+
+    if (Array.isArray(rawText)) {
+      return rawText.at(-1)?.content?.trim() ?? '';
+    }
+
+    return rawText.replace(prompt, '').trim();
+  }
+
+  async generateFacts(vegetableName, onProgress) {
+    if (!vegetableName) {
+      throw new Error('Nama sayuran kosong.');
+    }
+
+    if (this.isGenerating) {
+      return null;
+>>>>>>> 487b9024 (Update All)
     }
 
     this.isGenerating = true;
 
     try {
+<<<<<<< HEAD
       if (!this.generator) {
         return this.buildFallbackFact(vegetableName);
       }
@@ -138,12 +219,37 @@ export class RootFactsService {
         : result?.generated_text;
 
       return generatedText?.trim() || this.buildFallbackFact(vegetableName);
+=======
+      const prompt = this.createPrompt(vegetableName);
+      const generator = await this.loadModel(onProgress);
+      const output = await generator(prompt, {
+        ...APP_CONFIG.generation,
+        return_full_text: false,
+      });
+
+      const generatedText = this.normalizeOutput(output, prompt);
+
+      return generatedText || `A ${vegetableName} has a surprisingly complex story hiding inside every crunchy bite.`;
+>>>>>>> 487b9024 (Update All)
     } finally {
       this.isGenerating = false;
     }
   }
 
   isReady() {
+<<<<<<< HEAD
     return this.isModelLoaded || this.fallbackReady;
+=======
+    return Boolean(this.generator && this.isModelLoaded);
+  }
+
+  async dispose() {
+    if (this.generator?.dispose) {
+      await this.generator.dispose();
+    }
+
+    this.generator = null;
+    this.isModelLoaded = false;
+>>>>>>> 487b9024 (Update All)
   }
 }
